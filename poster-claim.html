@@ -95,37 +95,65 @@
   .chip { background: #E3EADD; }
   .cap { background: linear-gradient(transparent, rgba(8,15,21,.85)); }
 
-  main { position: absolute; left: 2cm; top: 2cm; width: 136cm; height: 86cm; display: flex; gap: 1.5cm; }
+  header { position: absolute; left: 0; top: 0; width: 140cm; height: 13.8cm; background: var(--field); color: var(--paper);
+           display: flex; align-items: center; gap: 2cm; padding: 0 2.2cm; }
+  header .titles { flex: 1; min-width: 0; }
+  h1 { font-size: 112pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .sub { font-size: 44pt; font-weight: 500; margin-top: .55cm; white-space: nowrap; }
+  .authors { font-size: 31pt; font-weight: 500; line-height: 1.3; margin-top: .75cm; }
+  .authors sup { font-size: .6em; } .authors b { font-weight: 700; }
+  .affil { font-size: 31pt; font-weight: 700; margin-top: .3cm; color: var(--glow); }
+  .affil sup { font-size: .6em; } .affil span { font-weight: 500; color: var(--tint); }
+  .brand { background: #fff; border-radius: .7cm; padding: 1cm 1.2cm; display: grid; grid-template-columns: auto auto;
+           gap: 1cm 1.6cm; align-items: center; justify-items: center; }
+  .brand img { width: auto; }
+  main { position: absolute; left: 2cm; top: 15.2cm; width: 136cm; height: 72.8cm; display: flex; gap: 1.5cm; }
   .col { display: flex; flex-direction: column; gap: 1.1cm; }
   .side { width: 43cm; }
   .centre { flex: 1; min-width: 0; background: var(--field); color: var(--paper); border-radius: .9cm;
-            margin: -2cm 0; padding: 2.2cm 2cm 2cm; display: flex; flex-direction: column; border-radius: 0; }
-  .kicker { display: flex; align-items: center; gap: 1cm; }
-  .kicker img { height: 4.2cm; width: auto; background: #fff; border-radius: .4cm; padding: .35cm .5cm; }
-  .ptitle { font-size: 40pt; font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; }
-  .ptitle span { display: block; font-weight: 500; font-size: 28pt; margin-top: .2cm; opacity: .92; }
-  .authors { text-wrap: balance; font-size: 25pt; font-weight: 500; line-height: 1.3; margin-top: .8cm; }
-  .authors sup { font-size: .6em; } .authors b { font-weight: 700; }
-  .affil { font-size: 22pt; margin-top: .25cm; color: var(--tint); }
-  .claim { font-size: 124pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
+            margin: -1.5cm 0 -2cm; padding: 1.2cm 2cm 2cm; display: flex; flex-direction: column; border-radius: 0; }
+  .claim { font-size: 128pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
   .claim em { font-style: normal; color: var(--glow); }
   .abstract { background: #fff; border-radius: .7cm; padding: .8cm; }
   .foot { display: flex; align-items: center; gap: 1cm; margin-top: 1.1cm; background: #fff; color: var(--ink);
           border-radius: .7cm; padding: .8cm 1cm; }
   .foot .qr { color: var(--field); font-size: 26pt; font-weight: 700; text-align: center; }
   .foot .qr img { width: 7cm; height: 7cm; margin-bottom: .25cm; }
-  .foot .logos { flex: 1; display: flex; align-items: center; justify-content: space-evenly; padding-bottom: 1.1cm; }
-  .foot .logos img { width: auto; flex: none; }
-  h2 { font-size: 40pt; line-height: 1.05; }
+  .foot h2 { font-size: 36pt; color: var(--field); margin-bottom: .45cm; }
+  .foot .next { display: block; font-size: 28pt; }
+  .foot .next li + li { margin-top: .3cm; }
+  .foot .todo { flex: 1; padding-left: 1.2cm; border-left: 2pt solid var(--line); align-self: stretch;
+                display: flex; flex-direction: column; justify-content: center; }
+  .left .eq .tex, .left .cx .tex { font-size: 33pt; }
+  .left .eq.ours > .tex { font-size: 28pt; white-space: nowrap; }
+  .left .cx td { padding: .5cm .5cm; }
+  .left .eq { padding: .7cm .8cm; }
+  h2 { font-size: 42pt; line-height: 1.05; }
   .num { width: 2.1cm; height: 2.1cm; font-size: 38pt; }
   .ph { margin-bottom: .6cm; }
   .panel { padding: .8cm 1cm .9cm; }
 </style>
 </head>
 <body>
+<header>
+  <div class="titles">
+    <h1>Live Music Diffusion Models</h1>
+    <div class="sub">Efficient Fine-Tuning and Post-Training of Interactive Diffusion Music Generators</div>
+    <div class="authors"><b>Zachary Novack<sup>1*</sup>, Stephen Brade<sup>2*</sup></b>, Haven Kim<sup>1</sup>, Hugo Flores García<sup>3</sup>,
+      Nithya Shikarpur<sup>2</sup>, Chinmay Talegaonkar<sup>1</sup>,<br>Suwan Kim<sup>2</sup>, Valerie K. Chen<sup>2</sup>,
+      Julian McAuley<sup>1</sup>, Taylor Berg-Kirkpatrick<sup>1</sup>, Cheng-Zhi Anna Huang<sup>2</sup></div>
+    <div class="affil"><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe <span>&nbsp;·&nbsp; <sup>*</sup>equal contribution</span></div>
+  </div>
+  <div class="brand">
+    <img src="logos/neurips_NeurIPS-logo.svg" alt="NeurIPS" style="height:3.6cm">
+    <img src="logos/ucsd.svg" alt="UC San Diego" style="height:2cm">
+    <img src="logos/mit.svg" alt="MIT" style="height:2.6cm">
+    <img src="logos/adobe.svg" alt="Adobe" style="height:2.2cm">
+  </div>
+</header>
 <main>
   <!-- ============ left: how it works ============ -->
-  <div class="col side">
+  <div class="col side left">
     <section class="panel">
       <div class="ph"><div class="num">1</div><h2>Routing clean context makes it cacheable</h2></div>
       <img src="figs/routing.png" alt="Routing mask separates clean context from noisy target">
@@ -144,10 +172,6 @@
     <section class="panel">
       <div class="ph"><div class="num">2</div><h2>ARC-Forcing: rollout post-training, no RL</h2></div>
       <img src="figs/arcforcing.png" alt="ARC-Forcing: generator rollouts vs. real music through a relativistic discriminator, plus a contrastive prompt loss">
-      <div class="eq" style="margin-top:.6cm">
-        <span class="tex">\begin{aligned}\mathcal{L}_R &= \mathbb{E}\Big[f\big(D_\psi(\widehat{\mathbf{x}}^{(k)}, \mathbf{c}, k) - D_\psi(\mathbf{x}^{(k)}, \mathbf{c}, k)\big)\Big]\\[0.25em]
-          \mathcal{L}_C &= \mathbb{E}\Big[f\big(D_\psi(\mathbf{x}^{(k)}, \mathcal{P}(\mathbf{c}), k) - D_\psi(\mathbf{x}^{(k)}, \mathbf{c}, k)\big)\Big]\end{aligned}</span>
-      </div>
     </section>
     <section class="panel grow">
       <div class="ph"><div class="num">3</div><h2>Any control&nbsp; <span class="tex" style="font-size:32pt">p_\theta(\mathbf{x}_{s:s+o} \mid \mathbf{x}_{1:s}, \mathbf{c})</span></h2></div>
@@ -171,40 +195,23 @@
         </div>
       </div>
     </section>
-    <section class="panel">
-      <div class="ph"><div class="num">→</div><h2>Next</h2></div>
-      <ul class="next">
-        <li>Sub-second blocks: causal codecs</li>
-        <li>Stronger text reactivity</li>
-        <li>Genres beyond EDM</li>
-        <li>Fused attention kernels</li>
-      </ul>
-    </section>
   </div>
 
   <!-- ============ centre: the claim ============ -->
   <div class="centre">
-    <div class="kicker">
-      <img src="logos/neurips_NeurIPS-logo.svg" alt="NeurIPS">
-      <div class="ptitle">Live Music Diffusion Models
-        <span>Efficient Fine-Tuning and Post-Training of Interactive Diffusion Music Generators</span></div>
-    </div>
-    <div class="authors"><b>Zachary Novack<sup>1*</sup>, Stephen Brade<sup>2*</sup></b>, Haven Kim<sup>1</sup>, Hugo Flores García<sup>3</sup>,
-      Nithya Shikarpur<sup>2</sup>, Chinmay Talegaonkar<sup>1</sup>, Suwan Kim<sup>2</sup>, Valerie K. Chen<sup>2</sup>,
-      Julian McAuley<sup>1</sup>, Taylor Berg-Kirkpatrick<sup>1</sup>, Cheng-Zhi Anna Huang<sup>2</sup></div>
-    <div class="affil"><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe &nbsp;·&nbsp; <sup>*</sup>equal contribution</div>
-
     <div class="claim">LMDM turns diffusion models into <em>live-interactive instruments</em></div>
 
     <div class="abstract"><img src="figs/lmdm_main2.png" alt="Standard chunked-AR diffusion vs. Live Music Diffusion Models"></div>
     <div class="foot">
       <div class="qr"><img src="qr/qr-demo.svg" alt="QR: audio examples">Listen</div>
       <div class="qr"><img src="qr/qr-arxiv.svg" alt="QR: arXiv 2605.22717">Paper</div>
-      <div class="logos">
-        <img src="logos/ucsd.svg" alt="UC San Diego" style="height:1.6cm">
-        <img src="logos/mit.svg" alt="MIT" style="height:2.3cm">
-        <img src="logos/adobe.svg" alt="Adobe" style="height:1.8cm">
-      </div>
+      <div class="todo"><h2>Next</h2>
+        <ul class="next">
+          <li>Sub-second blocks: causal codecs</li>
+          <li>Stronger text reactivity</li>
+          <li>Genres beyond EDM</li>
+          <li>Fused attention kernels</li>
+        </ul></div>
     </div>
   </div>
 
@@ -230,7 +237,7 @@
     </section>
     <section class="panel">
       <div class="ph"><div class="num">5</div><h2>ARC-Forcing stops drift over two minutes</h2></div>
-      <img src="figs/overtime_combined.png" style="width:94%; margin:0 auto" alt="FD, KL and CLAP over time, with and without ARC-Forcing">
+      <img src="figs/overtime_ed_only.png" alt="FD, KL and CLAP over time, with and without ARC-Forcing">
     </section>
     <section class="panel">
       <div class="ph"><div class="num">6</div><h2>Prompts change mid-stream</h2></div>
@@ -238,7 +245,7 @@
     </section>
     <section class="panel grow">
       <div class="ph"><div class="num">7</div><h2>On stage: a generative delay</h2></div>
-      <div class="duo" style="flex:1; min-height:0">
+      <div class="duo" style="height:11.4cm">
         <div class="photo" style="width:19.6cm; flex:none"><img src="figs/interface.png" alt="JUCE interface" style="object-position:left top">
           <div class="cap">ONNX + C++/JUCE on a gaming laptop</div></div>
         <div class="photo" style="flex:1; min-width:0"><img src="figs/whale_frame.jpg" alt="Valerie K. Chen performing cello with the humpback-whale LMDM">
