@@ -96,17 +96,14 @@
   .cap { background: linear-gradient(transparent, rgba(8,15,21,.85)); }
 
   header { position: absolute; left: 0; top: 0; width: 140cm; height: 13.8cm; background: var(--field); color: var(--paper);
-           display: flex; align-items: center; gap: 2cm; padding: 0 2.2cm; }
-  header .titles { flex: 1; min-width: 0; }
-  h1 { font-size: 112pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
-  .sub { font-size: 44pt; font-weight: 500; margin-top: .55cm; white-space: nowrap; }
-  .authors { font-size: 31pt; font-weight: 500; line-height: 1.3; margin-top: .75cm; }
+           padding: 2cm 2.2cm 0; }
+  .trow { display: flex; align-items: flex-end; justify-content: space-between; }
+  h1 { font-size: 150pt; font-weight: 700; letter-spacing: -0.025em; line-height: .95; white-space: nowrap; }
+  .sub { font-size: 70pt; font-weight: 500; line-height: 1.08; text-align: right; white-space: nowrap; letter-spacing: -0.01em; }
+  .authors { display: flex; justify-content: space-between; white-space: nowrap; font-size: 33pt; font-weight: 500; margin-top: 1.2cm; }
   .authors sup { font-size: .6em; } .authors b { font-weight: 700; }
-  .affil { font-size: 31pt; font-weight: 700; margin-top: .3cm; color: var(--glow); }
-  .affil sup { font-size: .6em; } .affil span { font-weight: 500; color: var(--tint); }
-  .brand { background: #fff; border-radius: .7cm; padding: 1cm 1.2cm; display: grid; grid-template-columns: auto auto;
-           gap: 1cm 1.6cm; align-items: center; justify-items: center; }
-  .brand img { width: auto; }
+  .affil { display: flex; justify-content: space-between; font-size: 31pt; font-weight: 700; margin-top: .45cm; color: var(--glow); }
+  .affil sup { font-size: .6em; } .affil span + span { font-weight: 500; color: var(--tint); }
   main { position: absolute; left: 2cm; top: 15.2cm; width: 136cm; height: 72.8cm; display: flex; gap: 1.5cm; }
   .col { display: flex; flex-direction: column; gap: 1.1cm; }
   .side { width: 43cm; }
@@ -118,12 +115,14 @@
   .foot { display: flex; align-items: center; gap: 1cm; margin-top: 1.1cm; background: #fff; color: var(--ink);
           border-radius: .7cm; padding: .8cm 1cm; }
   .foot .qr { color: var(--field); font-size: 26pt; font-weight: 700; text-align: center; }
-  .foot .qr img { width: 7cm; height: 7cm; margin-bottom: .25cm; }
-  .foot h2 { font-size: 36pt; color: var(--field); margin-bottom: .45cm; }
-  .foot .next { display: block; font-size: 28pt; }
-  .foot .next li + li { margin-top: .3cm; }
-  .foot .todo { flex: 1; padding-left: 1.2cm; border-left: 2pt solid var(--line); align-self: stretch;
-                display: flex; flex-direction: column; justify-content: center; }
+  .foot .qr img { width: 6.6cm; height: 6.6cm; margin-bottom: .25cm; }
+  .foot .logos { flex: 1; display: grid; grid-template-columns: auto auto; gap: 1cm 1.5cm; align-items: center;
+                 justify-items: center; justify-content: space-evenly; }
+  .foot .logos img { width: auto; }
+  .nextrow { display: flex; align-items: center; gap: 1.2cm; margin-top: 1.1cm; }
+  .nextrow b { font-size: 40pt; font-weight: 700; color: var(--glow); }
+  .nextrow .next { flex: 1; font-size: 27pt; gap: .3cm .8cm; }
+  .nextrow .next li::before { color: var(--glow); }
   .left .eq .tex, .left .cx .tex { font-size: 33pt; }
   .left .eq.ours > .tex { font-size: 28pt; white-space: nowrap; }
   .left .cx td { padding: .5cm .5cm; }
@@ -136,20 +135,16 @@
 </head>
 <body>
 <header>
-  <div class="titles">
+  <div class="trow">
     <h1>Live Music Diffusion Models</h1>
-    <div class="sub">Efficient Fine-Tuning and Post-Training of Interactive Diffusion Music Generators</div>
-    <div class="authors"><b>Zachary Novack<sup>1*</sup>, Stephen Brade<sup>2*</sup></b>, Haven Kim<sup>1</sup>, Hugo Flores García<sup>3</sup>,
-      Nithya Shikarpur<sup>2</sup>, Chinmay Talegaonkar<sup>1</sup>,<br>Suwan Kim<sup>2</sup>, Valerie K. Chen<sup>2</sup>,
-      Julian McAuley<sup>1</sup>, Taylor Berg-Kirkpatrick<sup>1</sup>, Cheng-Zhi Anna Huang<sup>2</sup></div>
-    <div class="affil"><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe <span>&nbsp;·&nbsp; <sup>*</sup>equal contribution</span></div>
+    <div class="sub">Efficient Fine-Tuning and Post-Training of<br>Interactive Diffusion Music Generators</div>
   </div>
-  <div class="brand">
-    <img src="logos/neurips_NeurIPS-logo.svg" alt="NeurIPS" style="height:3.6cm">
-    <img src="logos/ucsd.svg" alt="UC San Diego" style="height:2cm">
-    <img src="logos/mit.svg" alt="MIT" style="height:2.6cm">
-    <img src="logos/adobe.svg" alt="Adobe" style="height:2.2cm">
+  <div class="authors">
+    <b>Zachary Novack<sup>1*</sup></b><b>Stephen Brade<sup>2*</sup></b><span>Haven Kim<sup>1</sup></span><span>Hugo Flores García<sup>3</sup></span>
+    <span>Nithya Shikarpur<sup>2</sup></span><span>Chinmay Talegaonkar<sup>1</sup></span><span>Suwan Kim<sup>2</sup></span><span>Valerie K. Chen<sup>2</sup></span>
+    <span>Julian McAuley<sup>1</sup></span><span>Taylor Berg-Kirkpatrick<sup>1</sup></span><span>Cheng-Zhi Anna Huang<sup>2</sup></span>
   </div>
+  <div class="affil"><span><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe</span><span><sup>*</sup>equal contribution</span></div>
 </header>
 <main>
   <!-- ============ left: how it works ============ -->
@@ -202,16 +197,22 @@
     <div class="claim">LMDM turns diffusion models into <em>live-interactive instruments</em></div>
 
     <div class="abstract"><img src="figs/lmdm_main2.png" alt="Standard chunked-AR diffusion vs. Live Music Diffusion Models"></div>
+    <div class="nextrow"><b>Next</b>
+      <ul class="next">
+        <li>Sub-second blocks: causal codecs</li>
+        <li>Stronger text reactivity</li>
+        <li>Genres beyond EDM</li>
+        <li>Fused attention kernels</li>
+      </ul></div>
     <div class="foot">
       <div class="qr"><img src="qr/qr-demo.svg" alt="QR: audio examples">Listen</div>
       <div class="qr"><img src="qr/qr-arxiv.svg" alt="QR: arXiv 2605.22717">Paper</div>
-      <div class="todo"><h2>Next</h2>
-        <ul class="next">
-          <li>Sub-second blocks: causal codecs</li>
-          <li>Stronger text reactivity</li>
-          <li>Genres beyond EDM</li>
-          <li>Fused attention kernels</li>
-        </ul></div>
+      <div class="logos">
+        <img src="logos/neurips_NeurIPS-logo.svg" alt="NeurIPS" style="height:3.2cm">
+        <img src="logos/ucsd.svg" alt="UC San Diego" style="height:1.7cm">
+        <img src="logos/mit.svg" alt="MIT" style="height:2.3cm">
+        <img src="logos/adobe.svg" alt="Adobe" style="height:1.9cm">
+      </div>
     </div>
   </div>
 
