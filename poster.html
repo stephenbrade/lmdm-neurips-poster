@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live Music Diffusion Models: NeurIPS 2026 poster</title>
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script>
+<style>
+  /* NeurIPS 2026 main conference: 140 cm (W) x 90 cm (H), landscape. All lengths in cm, type in pt. */
+  @page { size: 140cm 90cm; margin: 0; }
+  :root {
+    --blue: #1820C4;      /* the stage-light blue of the whale performance */
+    --blue-deep: #0B0F6B;
+    --ink: #0D1033;
+    --muted: #535873;
+    --paper: #EEF0FA;
+    --card: #FFFFFF;
+    --line: #C9CDE6;
+    --hot: #E5432B;       /* single warm accent: our rows, key numbers */
+    --tint: #E4E7FB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 140cm; height: 90cm; overflow: hidden; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Avenir Next", "Avenir", "Helvetica Neue", Arial, sans-serif;
+    font-size: 28pt; line-height: 1.2;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  img { display: block; width: 100%; height: auto; }
+
+  /* ---------- header ---------- */
+  header {
+    position: absolute; left: 0; top: 0; width: 140cm; height: 14.2cm;
+    background: var(--blue); color: #fff;
+    display: flex; align-items: center; gap: 2cm; padding: 0 2.2cm;
+  }
+  .titles { flex: 1; min-width: 0; }
+  h1 { font-size: 122pt; font-weight: 700; letter-spacing: -0.02em; line-height: 1; }
+  .sub { font-size: 47pt; font-weight: 500; margin-top: 0.7cm; opacity: .96; white-space: nowrap; }
+  .authors { font-size: 32pt; font-weight: 500; margin-top: 0.9cm; line-height: 1.32; }
+  .authors sup { font-size: .6em; font-weight: 600; }
+  .authors .lead { font-weight: 700; }
+  .affil { font-size: 26pt; font-weight: 500; margin-top: 0.45cm; color: #D9DBFF; }
+  .venue { background: var(--hot); color: #fff; font-weight: 700; letter-spacing: .05em; opacity: 1;
+           padding: .15cm .8cm .2cm; border-radius: 2cm; margin-left: 1cm; }
+  .brand { display: flex; align-items: center; gap: 1.4cm; background: #fff; color: var(--ink);
+           border-radius: .8cm; padding: 1.1cm 1.3cm; }
+  .logos { display: flex; flex-direction: column; gap: 1cm; align-items: flex-start; }
+  .logos img { width: auto; }
+  .qr { text-align: center; font-size: 26pt; font-weight: 700; color: var(--blue); }
+  .qr img { width: 8.4cm; height: 8.4cm; margin-bottom: .35cm; }
+
+  /* ---------- body grid ---------- */
+  main {
+    position: absolute; left: 2.2cm; top: 15.6cm; width: 135.6cm; height: 72.4cm;
+    display: flex; gap: 1.6cm;
+  }
+  .col { display: flex; flex-direction: column; gap: 1.2cm; }
+  .col.a { width: 46.4cm; } .col.b { width: 43.6cm; } .col.c { width: 42.4cm; }
+  .panel { background: var(--card); border: 1.5pt solid var(--line); border-radius: .7cm; padding: 1cm 1.1cm 1.1cm;
+           display: flex; flex-direction: column; }
+  .grow { flex: 1; justify-content: space-between; }
+  .ph { display: flex; align-items: center; gap: .7cm; margin-bottom: .8cm; }
+  .num { flex: none; width: 2.3cm; height: 2.3cm; border-radius: 50%; background: var(--blue); color: #fff;
+         font-size: 42pt; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  h2 { font-size: 50pt; font-weight: 700; letter-spacing: -0.01em; line-height: 1; }
+  .ph .tag { margin-left: auto; font-size: 28pt; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  h3 { font-size: 30pt; font-weight: 700; color: var(--blue); margin: .2cm 0 .35cm; }
+  .muted { color: var(--muted); }
+  .hot { color: var(--hot); }
+
+  /* equations */
+  .tex { font-size: 30pt; }
+  .eq { background: var(--tint); border-radius: .45cm; padding: .55cm .8cm; text-align: center; }
+  .eqrow { display: flex; gap: .8cm; }
+  .eqrow > * { flex: 1; }
+  .eqlabel { font-size: 24pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+             margin-bottom: .25cm; text-align: center; }
+  .eq.ours { background: var(--blue); color: #fff; }
+  .eq.ours .eqlabel { color: #fff; opacity: .85; }
+
+  /* complexity + result tables */
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .cx td { padding: .32cm .5cm; font-size: 28pt; vertical-align: middle; }
+  .cx td:first-child { font-weight: 700; white-space: nowrap; }
+  .cx td:last-child { font-weight: 600; color: var(--muted); font-size: 25pt; white-space: nowrap; text-align: right; }
+  .cx tr + tr td { border-top: 1.5pt solid var(--line); }
+  .cx tr.ours td:first-child { color: var(--blue); }
+
+  .res { font-size: 26pt; }
+  .res th, .res td { padding: .3cm .25cm; text-align: center; white-space: nowrap; }
+  .res th { font-weight: 700; font-size: 24pt; }
+  .res td:first-child, .res th:first-child { text-align: left; padding-left: .5cm; }
+  .res thead tr:last-child th { border-bottom: 2.5pt solid var(--ink); }
+  .res thead .grp { color: var(--blue); border-bottom: 2pt solid var(--blue); }
+  .res tbody tr.sep td { border-top: 2pt solid var(--ink); }
+  .res tr.ours td { background: var(--tint); }
+  .res tr.ours td:first-child { font-weight: 700; color: var(--blue); }
+  .res b { color: var(--hot); font-weight: 700; }
+  .res .gap { border-left: 2pt solid var(--line); }
+  .res .dim { color: #9A9FBA; }
+
+  .chips { display: flex; gap: .6cm; flex-wrap: wrap; }
+  .chip { background: var(--tint); border-radius: 3cm; padding: .3cm .9cm; font-size: 27pt; font-weight: 600; white-space: nowrap; }
+  .chip b { color: var(--hot); }
+
+  .duo { display: flex; gap: 1cm; align-items: stretch; }
+  .photo { position: relative; border-radius: .45cm; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2cm .6cm .4cm; color: #fff; font-size: 23pt; font-weight: 600;
+         background: linear-gradient(transparent, rgba(4,6,60,.85)); }
+  .next { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: .45cm 1cm; font-size: 28pt; font-weight: 600; }
+  .next li { padding-left: 1.6cm; position: relative; }
+  .next li::before { content: "→"; position: absolute; left: 0; color: var(--hot); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="titles">
+    <h1>Live Music Diffusion Models</h1>
+    <div class="sub">Efficient Fine-Tuning and Post-Training of Interactive Diffusion Music Generators</div>
+    <div class="authors">
+      <span class="lead">Zachary Novack<sup>1*</sup>, Stephen Brade<sup>2*</sup></span>, Haven Kim<sup>1</sup>, Hugo Flores García<sup>3</sup>,
+      Nithya Shikarpur<sup>2</sup>, Chinmay Talegaonkar<sup>1</sup>,<br>Suwan Kim<sup>2</sup>, Valerie K. Chen<sup>2</sup>,
+      Julian McAuley<sup>1</sup>, Taylor Berg-Kirkpatrick<sup>1</sup>, Cheng-Zhi Anna Huang<sup>2</sup>
+    </div>
+    <div class="affil"><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe &nbsp;·&nbsp; <sup>*</sup>equal contribution <span class="venue">NeurIPS 2026</span></div>
+  </div>
+  <div class="brand">
+    <div class="logos">
+      <img src="logos/ucsd.svg" alt="UC San Diego" style="height:1.75cm">
+      <img src="logos/mit.svg" alt="MIT" style="height:2.2cm">
+      <img src="logos/adobe.svg" alt="Adobe" style="height:1.9cm">
+    </div>
+    <div class="qr"><img src="qr/qr-demo.svg" alt="QR: audio examples">Listen</div>
+    <div class="qr"><img src="qr/qr-arxiv.svg" alt="QR: arXiv 2605.22717">Paper</div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= column A: the model ================= -->
+  <div class="col a">
+    <section class="panel">
+      <div class="ph"><div class="num">1</div><h2>Offline diffusion → live instrument</h2></div>
+      <img src="figs/lmdm_main2.png" alt="Standard chunked-AR diffusion vs. Live Music Diffusion Models (encoder-decoder and block-causal)">
+    </section>
+
+    <section class="panel grow">
+      <div class="ph"><div class="num">2</div><h2>Route clean context → KV cache</h2></div>
+      <img src="figs/routing.png" alt="Routing mask separates clean context from noisy target">
+      <div class="eqrow" style="margin-top:.7cm">
+        <div class="eq"><div class="eqlabel">Channel concat</div>
+          <span class="tex">\mathbf{h}^{\text{init},k}_{1:s} = \mathbf{A}\mathbf{x}^{(k)}_{1:s} + \mathbf{B}\mathbf{x}^{\text{clean}}</span></div>
+        <div class="eq ours"><div class="eqlabel">Routing mask <span class="tex" style="font-size:24pt;text-transform:none">\mathbf{r} = [\mathbf{0}_{1:s}, \mathbf{1}_{s:T}]</span></div>
+          <span class="tex">\mathbf{h}^{\text{init},k}_{1:s} = \mathbf{B}\mathbf{x}^{\text{clean}} \quad \mathbf{h}^{\text{init},k}_{s:T} = \mathbf{A}\mathbf{x}^{(k)}_{s:T}</span></div>
+      </div>
+      <table class="cx" style="margin-top:.6cm">
+        <tr><td>Block-AR diffusion</td><td><span class="tex">O\big((\mathcal{E}+\mathcal{D})_{1:T}\cdot K\big)</span></td><td>no cache</td></tr>
+        <tr class="ours"><td>LMDM Enc-Dec</td><td><span class="tex">O\big(\mathcal{E}_{1:s} + \mathcal{D}_{s:T}\cdot K\big)</span></td><td>cache over steps</td></tr>
+        <tr class="ours"><td>LMDM Block-Causal</td><td><span class="tex">O\big(\mathcal{E}_{s-o:s} + \mathcal{D}_{s:T}\cdot K\big)</span></td><td>cache over steps + time</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <!-- ================= column B: post-training + text results ================= -->
+  <div class="col b">
+    <section class="panel">
+      <div class="ph"><div class="num">3</div><h2>ARC-Forcing</h2><span class="tag">RL-free rollout post-training</span></div>
+      <img src="figs/arcforcing.png" alt="ARC-Forcing: generator rollouts vs. real music through a relativistic discriminator, plus a contrastive prompt loss">
+      <div class="eq" style="margin-top:.6cm">
+        <span class="tex">\begin{aligned}\mathcal{L}_R &= \mathbb{E}\Big[f\big(D_\psi(\widehat{\mathbf{x}}^{(k)}, \mathbf{c}, k) - D_\psi(\mathbf{x}^{(k)}, \mathbf{c}, k)\big)\Big]\\[0.25em]
+          \mathcal{L}_C &= \mathbb{E}\Big[f\big(D_\psi(\mathbf{x}^{(k)}, \mathcal{P}(\mathbf{c}), k) - D_\psi(\mathbf{x}^{(k)}, \mathbf{c}, k)\big)\Big]\end{aligned}</span>
+      </div>
+    </section>
+
+    <section class="panel grow">
+      <div class="ph"><div class="num">4</div><h2>Text-conditioned</h2><span class="tag">≈ ½ the parameters, ≈ 100× less data than LMMs</span></div>
+      <table class="res">
+        <thead>
+          <tr><th></th><th></th><th></th><th colspan="3" class="grp gap">no priming</th><th colspan="3" class="grp gap">audio priming</th></tr>
+          <tr><th>Method</th><th>D-NFE</th><th>TTFF (s) ↓</th><th class="gap">FD ↓</th><th>KD ↓</th><th>CLAP ↑</th><th class="gap">FD ↓</th><th>KD ↓</th><th>CLAP ↑</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Magenta RealTime</td><td>800</td><td>≈ 4</td><td class="gap">72.14</td><td><b>0.47</b></td><td>0.35</td><td class="gap dim">–</td><td class="dim">–</td><td class="dim">–</td></tr>
+          <tr><td>Stable Audio Open</td><td>100</td><td>10.35</td><td class="gap">96.51</td><td>0.55</td><td><b>0.41</b></td><td class="gap dim">–</td><td class="dim">–</td><td class="dim">–</td></tr>
+          <tr><td>MusicGen-Large</td><td>2.4K</td><td>10.81</td><td class="gap">190.47</td><td>0.52</td><td>0.31</td><td class="gap dim">–</td><td class="dim">–</td><td class="dim">–</td></tr>
+          <tr class="ours sep"><td>LMDM Enc-Dec</td><td>50</td><td>0.11</td><td class="gap">61.06</td><td>1.14</td><td>0.20</td><td class="gap">35.35</td><td>0.62</td><td>0.23</td></tr>
+          <tr class="ours"><td>&nbsp;&nbsp;+ ARC-Forcing</td><td>8</td><td>0.03</td><td class="gap"><b>35.88</b></td><td>0.74</td><td>0.29</td><td class="gap"><b>29.00</b></td><td><b>0.35</b></td><td><b>0.32</b></td></tr>
+          <tr class="ours"><td>LMDM Block-Causal</td><td>50</td><td>0.17</td><td class="gap">64.87</td><td>1.20</td><td>0.20</td><td class="gap">47.13</td><td>0.74</td><td>0.24</td></tr>
+          <tr class="ours"><td>&nbsp;&nbsp;+ ARC-Forcing</td><td><b>2</b></td><td><b>0.02</b></td><td class="gap">47.26</td><td>0.91</td><td>0.23</td><td class="gap">35.45</td><td>0.53</td><td>0.23</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <h3 style="margin-top:.6cm">Two-minute rollouts: ARC-Forcing stops the drift</h3>
+        <img src="figs/overtime_combined.png" style="width:93%; margin:0 auto" alt="FD, KL and CLAP over time, with and without ARC-Forcing">
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= column C: controls, instrument, next ================= -->
+  <div class="col c">
+    <section class="panel">
+      <div class="ph"><div class="num">5</div><h2>Live prompt transitions</h2></div>
+      <img src="figs/clap_transition.png" alt="CLAP score to prompts A and B across a live prompt transition">
+    </section>
+
+    <section class="panel">
+      <div class="ph"><div class="num">6</div><h2>Any control&nbsp; <span class="tex" style="font-size:36pt">p_\theta(\mathbf{x}_{s:s+o} \mid \mathbf{x}_{1:s}, \mathbf{c})</span></h2></div>
+      <div class="duo">
+        <div style="width:18.6cm; flex:none">
+          <h3>Accompaniment · <span class="tex" style="font-size:28pt">\mathbf{c}</span> = live stem</h3>
+          <img src="figs/cocola_vs_visibility.png" alt="Relative CoCoLA score vs. future visibility">
+        </div>
+        <div style="flex:1; min-width:0">
+          <h3>Sketch · <span class="tex" style="font-size:28pt">\mathbf{c}</span> = top-k CQT + loudness</h3>
+          <table class="res" style="font-size:24pt">
+            <thead><tr><th>Model</th><th>NFE</th><th>FD ↓</th><th>Mel ↑</th><th>Rhy ↑</th><th>Dyn ↑</th></tr></thead>
+            <tbody>
+              <tr class="ours"><td>ED</td><td>50</td><td>101.0</td><td>0.26</td><td>0.45</td><td>0.46</td></tr>
+              <tr class="ours"><td>ED + AF</td><td>8</td><td>181.8</td><td>0.27</td><td>0.45</td><td>0.45</td></tr>
+              <tr class="ours"><td>ED-U230</td><td>50</td><td>126.4</td><td>0.18</td><td>0.42</td><td>0.28</td></tr>
+              <tr class="ours"><td>ED-U230 + AF</td><td>8</td><td>162.4</td><td>0.21</td><td>0.42</td><td>0.38</td></tr>
+              <tr class="sep"><td>Offline bidir.</td><td>50</td><td><b>78.5</b></td><td><b>0.33</b></td><td><b>0.48</b></td><td><b>0.57</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel grow">
+      <div class="ph"><div class="num">7</div><h2>A generative delay, on stage</h2></div>
+      <div class="duo" style="flex:1; min-height:0">
+        <div class="photo" style="width:19.6cm; flex:none"><img src="figs/interface.png" alt="JUCE interface" style="object-position:left top">
+          <div class="cap">ONNX + C++/JUCE on a gaming laptop</div></div>
+        <div class="photo" style="flex:1; min-width:0"><img src="figs/whale_frame.jpg" alt="Valerie K. Chen performing cello with the humpback-whale LMDM">
+          <div class="cap">Valerie K. Chen, cello × humpback-whale LMDM</div></div>
+      </div>
+      <div class="chips" style="margin-top:.7cm; justify-content:space-between">
+        <span class="chip"><span class="tex" style="font-size:27pt">\Delta = S + \tau_\theta,\;\; \tau_\theta &lt; S</span></span>
+        <span class="chip"><b>Δ &lt; 1 s</b> at 8 steps</span>
+        <span class="chip">sax · guitar · cello</span>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="ph"><div class="num">8</div><h2>Next</h2></div>
+      <ul class="next">
+        <li>Sub-second blocks: causal codecs</li>
+        <li>Stronger text reactivity</li>
+        <li>Genres beyond EDM</li>
+        <li>Fused attention kernels</li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<script>
+  // Render every .tex element with KaTeX (bundled locally in katex/, no network needed).
+  document.querySelectorAll('.tex').forEach(function (el) {
+    katex.render(el.textContent, el, { throwOnError: false, displayMode: false });
+  });
+</script>
+</body>
+</html>
