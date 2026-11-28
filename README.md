@@ -24,14 +24,14 @@ their respective owners.
 
 ## Colour options for the central-claim poster
 
-`poster-claim.html` carries nine palettes; the default is the first. Preview all of them in
+`poster-claim.html` carries nine palettes; the default (what `poster-claim.pdf` shows) is `white-orange`. Preview all of them in
 [`palettes/overview.jpg`](palettes/overview.jpg), or one at a time in `palettes/<name>.png`.
 
 | name | source / principle | field | on-field accent | accent on paper |
 |---|---|---|---|---|
-| `vert-anglais` (default) | Le Corbusier, Polychromie Architecturale | `#2C695A` | `#F2B573` | `#D15C32` |
+| `vert-anglais` | Le Corbusier, Polychromie Architecturale | `#2C695A` | `#F2B573` | `#D15C32` |
 | `white` | white ground, Corbusier green as the only accent | `#FFFFFF` | `#2C695A` | `#D15C32` |
-| `white-orange` | white ground, claim in orange vif | `#FFFFFF` | `#D15C32` | `#D15C32` |
+| `white-orange` (default) | white ground, claim in orange vif | `#FFFFFF` | `#D15C32` | `#D15C32` |
 | `outremer` | Le Corbusier ultramarine with ochre | `#26427A` | `#F2B573` | `#D15C32` |
 | `sienne` | Le Corbusier burnt sienna with ochre | `#7A2E26` | `#F4C77B` | `#B8421F` |
 | `swiss` | International Typographic Style: black, white, one red | `#111111` | `#FF4B3A` | `#E2231A` |
