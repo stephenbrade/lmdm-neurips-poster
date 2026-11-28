@@ -26,11 +26,20 @@
     --hot:   #D15C32;   /* 4320S orange vif */
     --glow:  #F2B573;   /* 4320L ocre jaune clair: accent on the dark field */
     --tint2: #E3EADD;   /* the same, lightened: table rows, equation boxes, chips */
-    --blue:  var(--field);
+    --blue:  var(--field);   /* accent on paper: numbers, headings, table highlights */
+    --onfield: var(--paper); --onfield2: var(--tint);   /* text on the field */
+    --cardline: transparent; --rule: transparent;        /* card outline and header rule: only needed on a white field */
   }
   /* Alternative palettes: open poster-claim.html?palette=<name>, or ./render-palettes.sh.
      Same roles throughout: one deep field, a warm paper, one small accent on paper (--hot), one on the field (--glow).
      Hex values outside the default are my approximations of the named sources, not official swatches. */
+  /* White ground: no colour field at all. The Corbusier green and orange survive only as accents. */
+  :root[data-palette="white"] {
+    --field: #FFFFFF; --paper: #FFFFFF; --onfield: var(--ink); --onfield2: var(--muted); --blue: #2C695A;
+    --glow: #2C695A; --cardline: var(--line); --rule: #2C695A; }
+  :root[data-palette="white-orange"] {   /* the same, with orange vif carrying the claim */
+    --field: #FFFFFF; --paper: #FFFFFF; --onfield: var(--ink); --onfield2: var(--muted); --blue: #2C695A;
+    --glow: #D15C32; --cardline: var(--line); --rule: #2C695A; }
   :root[data-palette="outremer"] {   /* Le Corbusier: bleu outremer fonce with ochre */
     --field: #26427A; --paper: #FFFCEB; --ink: #080F15; --muted: #5F6873; --line: #B5B5AF;
     --tint: #C3CDE0; --tint2: #E4E9F2; --hot: #D15C32; --glow: #F2B573; }
@@ -120,7 +129,8 @@
   .chip { background: var(--tint2); }
   .cap { background: linear-gradient(transparent, rgba(8,15,21,.85)); }
 
-  header { position: absolute; left: 0; top: 0; width: 140cm; height: 14.9cm; background: var(--field); color: var(--paper);
+  header { position: absolute; left: 0; top: 0; width: 140cm; height: 14.9cm; background: var(--field); color: var(--onfield);
+           box-shadow: inset 0 -.25cm 0 var(--rule); z-index: 1;
            padding: 1.6cm 2.2cm 0; }
   .trow { display: flex; align-items: flex-end; justify-content: space-between; }
   h1 { font-size: 150pt; font-weight: 700; letter-spacing: -0.025em; line-height: .95; white-space: nowrap; }
@@ -129,19 +139,19 @@
   .authors + .authors { margin-top: .35cm; }
   .authors sup { font-size: .6em; } .authors b { font-weight: 700; }
   .affil { display: flex; justify-content: space-between; font-size: 31pt; font-weight: 700; margin-top: .45cm; color: var(--glow); }
-  .affil sup { font-size: .6em; } .affil span + span { font-weight: 500; color: var(--tint); }
+  .affil sup { font-size: .6em; } .affil span + span { font-weight: 500; color: var(--onfield2); }
   main { position: absolute; left: 2cm; top: 16.3cm; width: 136cm; height: 71.7cm; display: flex; gap: 1.5cm; }
   .col { display: flex; flex-direction: column; gap: 1.1cm; }
   .side { width: 43cm; }
-  .centre { flex: 1; min-width: 0; background: var(--field); color: var(--paper); border-radius: .9cm;
+  .centre { flex: 1; min-width: 0; background: var(--field); color: var(--onfield); border-radius: .9cm;
             margin: -1.5cm 0 -2cm; padding: 1.2cm 2cm 2cm; display: flex; flex-direction: column; border-radius: 0; }
   .claim { font-size: 150pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
   .claim em { font-style: normal; color: var(--glow); }
-  .abstract { background: #fff; border-radius: .7cm; padding: .8cm; }
+  .abstract { background: #fff; border-radius: .7cm; padding: .8cm; border: 1.5pt solid var(--cardline); }
   .abstract img { width: auto; max-width: 100%; height: 25.5cm; margin: 0 auto; object-fit: contain; }
   .foot { display: flex; align-items: center; gap: 1cm; margin-top: 1.1cm; background: #fff; color: var(--ink);
-          border-radius: .7cm; padding: .8cm 1cm; }
-  .foot .qr { color: var(--field); font-size: 26pt; font-weight: 700; text-align: center; }
+          border-radius: .7cm; padding: .8cm 1cm; border: 1.5pt solid var(--cardline); }
+  .foot .qr { color: var(--blue); font-size: 26pt; font-weight: 700; text-align: center; }
   .foot .qr img { width: 6.6cm; height: 6.6cm; margin-bottom: .25cm; }
   .foot .logos { flex: 1; display: grid; grid-template-columns: auto auto; gap: 1cm 1.5cm; align-items: center;
                  justify-items: center; justify-content: space-evenly; }
