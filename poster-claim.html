@@ -5,6 +5,9 @@
 <title>Live Music Diffusion Models: NeurIPS 2026 poster (central-claim layout)</title>
 <link rel="stylesheet" href="katex/katex.min.css">
 <script src="katex/katex.min.js"></script>
+<script>
+  (function(){ var p = new URLSearchParams(location.search).get('palette'); if (p) document.documentElement.dataset.palette = p; })();
+</script>
 <style>
   /* NeurIPS 2026 main conference: 140 cm (W) x 90 cm (H), landscape. Lengths in cm, type in pt.
      Layout: MIT Comm Lab "EvenBetterPoster": one take-home claim + graphical abstract in the middle,
@@ -22,8 +25,30 @@
     --tint:  #C6D4BD;   /* 32042 vert anglais pale */
     --hot:   #D15C32;   /* 4320S orange vif */
     --glow:  #F2B573;   /* 4320L ocre jaune clair: accent on the dark field */
+    --tint2: #E3EADD;   /* the same, lightened: table rows, equation boxes, chips */
     --blue:  var(--field);
   }
+  /* Alternative palettes: open poster-claim.html?palette=<name>, or ./render-palettes.sh.
+     Same roles throughout: one deep field, a warm paper, one small accent on paper (--hot), one on the field (--glow).
+     Hex values outside the default are my approximations of the named sources, not official swatches. */
+  :root[data-palette="outremer"] {   /* Le Corbusier: bleu outremer fonce with ochre */
+    --field: #26427A; --paper: #FFFCEB; --ink: #080F15; --muted: #5F6873; --line: #B5B5AF;
+    --tint: #C3CDE0; --tint2: #E4E9F2; --hot: #D15C32; --glow: #F2B573; }
+  :root[data-palette="sienne"] {     /* Le Corbusier: terre de sienne brulee / rouge rubia with ochre */
+    --field: #7A2E26; --paper: #FFFCEB; --ink: #080F15; --muted: #6B625E; --line: #BDB5AC;
+    --tint: #E6CDBF; --tint2: #F4E6DC; --hot: #B8421F; --glow: #F4C77B; }
+  :root[data-palette="swiss"] {      /* International Typographic Style (Mueller-Brockmann): black, white, one red */
+    --field: #111111; --paper: #F4F4F1; --ink: #111111; --muted: #5E5E5E; --line: #BDBDB8;
+    --tint: #DADAD5; --tint2: #ECECE8; --hot: #E2231A; --glow: #FF4B3A; }
+  :root[data-palette="prussian"] {   /* Hokusai / ukiyo-e: Prussian blue, washi, vermilion */
+    --field: #163A5C; --paper: #F6EFDF; --ink: #101820; --muted: #5C6670; --line: #BFB8A8;
+    --tint: #C5D3DD; --tint2: #E3EAEE; --hot: #C8452F; --glow: #EFC27A; }
+  :root[data-palette="braun"] {      /* Dieter Rams / Braun: warm charcoal, off-white, signal orange */
+    --field: #33322E; --paper: #EFECE4; --ink: #1A1A18; --muted: #66645E; --line: #BAB6AB;
+    --tint: #D9D5CA; --tint2: #EAE7DF; --hot: #E0591A; --glow: #F5A623; }
+  :root[data-palette="aubergine"] {  /* Albers-style simultaneous contrast: deep violet against its yellow complement */
+    --field: #47294F; --paper: #FBF7EC; --ink: #140C16; --muted: #675E69; --line: #BAB3B7;
+    --tint: #D9CCDC; --tint2: #ECE5EE; --hot: #C2571E; --glow: #F0C75A; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 140cm; height: 90cm; overflow: hidden; }
   body {
@@ -75,7 +100,7 @@
   .res tr.ours td:first-child { font-weight: 700; color: var(--blue); }
   .res b { color: var(--hot); font-weight: 700; }
   .res .gap { border-left: 2pt solid var(--line); }
-  .res .dim { color: #9A9FBA; }
+  .res .dim { color: var(--line); }
 
   .chips { display: flex; gap: .6cm; flex-wrap: wrap; }
   .chip { background: var(--tint); border-radius: 3cm; padding: .3cm .9cm; font-size: 27pt; font-weight: 600; white-space: nowrap; }
@@ -90,28 +115,30 @@
   .next li { padding-left: 1.6cm; position: relative; }
   .next li::before { content: "→"; position: absolute; left: 0; color: var(--hot); font-weight: 700; }
 
-  .res tr.ours td { background: #E3EADD; }
-  .eq { background: #E3EADD; }
-  .chip { background: #E3EADD; }
+  .res tr.ours td { background: var(--tint2); }
+  .eq { background: var(--tint2); }
+  .chip { background: var(--tint2); }
   .cap { background: linear-gradient(transparent, rgba(8,15,21,.85)); }
 
-  header { position: absolute; left: 0; top: 0; width: 140cm; height: 13.8cm; background: var(--field); color: var(--paper);
-           padding: 2cm 2.2cm 0; }
+  header { position: absolute; left: 0; top: 0; width: 140cm; height: 14.9cm; background: var(--field); color: var(--paper);
+           padding: 1.6cm 2.2cm 0; }
   .trow { display: flex; align-items: flex-end; justify-content: space-between; }
   h1 { font-size: 150pt; font-weight: 700; letter-spacing: -0.025em; line-height: .95; white-space: nowrap; }
   .sub { font-size: 70pt; font-weight: 500; line-height: 1.08; text-align: right; white-space: nowrap; letter-spacing: -0.01em; }
-  .authors { display: flex; justify-content: space-between; white-space: nowrap; font-size: 33pt; font-weight: 500; margin-top: 1.2cm; }
+  .authors { display: flex; justify-content: space-between; white-space: nowrap; font-size: 52pt; font-weight: 500; margin-top: .9cm; line-height: 1.1; }
+  .authors + .authors { margin-top: .35cm; }
   .authors sup { font-size: .6em; } .authors b { font-weight: 700; }
   .affil { display: flex; justify-content: space-between; font-size: 31pt; font-weight: 700; margin-top: .45cm; color: var(--glow); }
   .affil sup { font-size: .6em; } .affil span + span { font-weight: 500; color: var(--tint); }
-  main { position: absolute; left: 2cm; top: 15.2cm; width: 136cm; height: 72.8cm; display: flex; gap: 1.5cm; }
+  main { position: absolute; left: 2cm; top: 16.3cm; width: 136cm; height: 71.7cm; display: flex; gap: 1.5cm; }
   .col { display: flex; flex-direction: column; gap: 1.1cm; }
   .side { width: 43cm; }
   .centre { flex: 1; min-width: 0; background: var(--field); color: var(--paper); border-radius: .9cm;
             margin: -1.5cm 0 -2cm; padding: 1.2cm 2cm 2cm; display: flex; flex-direction: column; border-radius: 0; }
-  .claim { font-size: 128pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
+  .claim { font-size: 150pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
   .claim em { font-style: normal; color: var(--glow); }
   .abstract { background: #fff; border-radius: .7cm; padding: .8cm; }
+  .abstract img { width: auto; max-width: 100%; height: 25.5cm; margin: 0 auto; object-fit: contain; }
   .foot { display: flex; align-items: center; gap: 1cm; margin-top: 1.1cm; background: #fff; color: var(--ink);
           border-radius: .7cm; padding: .8cm 1cm; }
   .foot .qr { color: var(--field); font-size: 26pt; font-weight: 700; text-align: center; }
@@ -141,7 +168,10 @@
   </div>
   <div class="authors">
     <b>Zachary Novack<sup>1*</sup></b><b>Stephen Brade<sup>2*</sup></b><span>Haven Kim<sup>1</sup></span><span>Hugo Flores García<sup>3</sup></span>
-    <span>Nithya Shikarpur<sup>2</sup></span><span>Chinmay Talegaonkar<sup>1</sup></span><span>Suwan Kim<sup>2</sup></span><span>Valerie K. Chen<sup>2</sup></span>
+    <span>Nithya Shikarpur<sup>2</sup></span><span>Chinmay Talegaonkar<sup>1</sup></span>
+  </div>
+  <div class="authors">
+    <span>Suwan Kim<sup>2</sup></span><span>Valerie K. Chen<sup>2</sup></span>
     <span>Julian McAuley<sup>1</sup></span><span>Taylor Berg-Kirkpatrick<sup>1</sup></span><span>Cheng-Zhi Anna Huang<sup>2</sup></span>
   </div>
   <div class="affil"><span><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe</span><span><sup>*</sup>equal contribution</span></div>
@@ -166,7 +196,7 @@
     </section>
     <section class="panel">
       <div class="ph"><div class="num">2</div><h2>ARC-Forcing: rollout post-training, no RL</h2></div>
-      <img src="figs/arcforcing.png" alt="ARC-Forcing: generator rollouts vs. real music through a relativistic discriminator, plus a contrastive prompt loss">
+      <img style="height:13.3cm; width:auto; max-width:100%; margin:0 auto; object-fit:contain" src="figs/arcforcing.png" alt="ARC-Forcing: generator rollouts vs. real music through a relativistic discriminator, plus a contrastive prompt loss">
     </section>
     <section class="panel grow">
       <div class="ph"><div class="num">3</div><h2>Any control&nbsp; <span class="tex" style="font-size:32pt">p_\theta(\mathbf{x}_{s:s+o} \mid \mathbf{x}_{1:s}, \mathbf{c})</span></h2></div>
@@ -246,7 +276,7 @@
     </section>
     <section class="panel grow">
       <div class="ph"><div class="num">7</div><h2>On stage: a generative delay</h2></div>
-      <div class="duo" style="height:11.4cm">
+      <div class="duo" style="height:10.5cm">
         <div class="photo" style="width:19.6cm; flex:none"><img src="figs/interface.png" alt="JUCE interface" style="object-position:left top">
           <div class="cap">ONNX + C++/JUCE on a gaming laptop</div></div>
         <div class="photo" style="flex:1; min-width:0"><img src="figs/whale_frame.jpg" alt="Valerie K. Chen performing cello with the humpback-whale LMDM">
