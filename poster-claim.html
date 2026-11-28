@@ -129,18 +129,18 @@
   .chip { background: var(--tint2); }
   .cap { background: linear-gradient(transparent, rgba(8,15,21,.85)); }
 
-  header { position: absolute; left: 0; top: 0; width: 140cm; height: 14.9cm; background: var(--field); color: var(--onfield);
+  header { position: absolute; left: 0; top: 0; width: 140cm; height: 16.5cm; background: var(--field); color: var(--onfield);
            box-shadow: inset 0 -.25cm 0 var(--rule); z-index: 1;
-           padding: 1.6cm 2.2cm 0; }
+           padding: 1.3cm 2.2cm 0; }
   .trow { display: flex; align-items: flex-end; justify-content: space-between; }
-  h1 { font-size: 150pt; font-weight: 700; letter-spacing: -0.025em; line-height: .95; white-space: nowrap; }
+  h1 { font-size: 130pt; font-weight: 700; letter-spacing: -0.025em; line-height: 1.0; white-space: nowrap; }
   .sub { font-size: 70pt; font-weight: 500; line-height: 1.08; text-align: right; white-space: nowrap; letter-spacing: -0.01em; }
   .authors { display: flex; justify-content: space-between; white-space: nowrap; font-size: 52pt; font-weight: 500; margin-top: .9cm; line-height: 1.1; }
   .authors + .authors { margin-top: .35cm; }
   .authors sup { font-size: .6em; } .authors b { font-weight: 700; }
-  .affil { display: flex; justify-content: space-between; font-size: 31pt; font-weight: 700; margin-top: .45cm; color: var(--glow); }
-  .affil sup { font-size: .6em; } .affil span + span { font-weight: 500; color: var(--onfield2); }
-  main { position: absolute; left: 2cm; top: 16.3cm; width: 136cm; height: 71.7cm; display: flex; gap: 1.5cm; }
+  .affil { font-size: 34pt; font-weight: 700; color: var(--glow); align-self: center; }
+  .affil sup { font-size: .6em; } .affil i { font-style: normal; font-weight: 500; color: var(--onfield2); }
+  main { position: absolute; left: 2cm; top: 17.9cm; width: 136cm; height: 70.1cm; display: flex; gap: 1.5cm; }
   .col { display: flex; flex-direction: column; gap: 1.1cm; }
   .side { width: 43cm; }
   .centre { flex: 1; min-width: 0; background: var(--field); color: var(--onfield); border-radius: .9cm;
@@ -148,7 +148,7 @@
   .claim { font-size: 150pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
   .claim em { font-style: normal; color: var(--glow); }
   .abstract { background: #fff; border-radius: .7cm; padding: .8cm; border: 1.5pt solid var(--cardline); }
-  .abstract img { width: auto; max-width: 100%; height: 25.5cm; margin: 0 auto; object-fit: contain; }
+  .abstract img { width: auto; max-width: 100%; height: 24.2cm; margin: 0 auto; object-fit: contain; }
   .foot { display: flex; align-items: center; gap: 1cm; margin-top: 1.1cm; background: #fff; color: var(--ink);
           border-radius: .7cm; padding: .8cm 1cm; border: 1.5pt solid var(--cardline); }
   .foot .qr { color: var(--blue); font-size: 26pt; font-weight: 700; text-align: center; }
@@ -172,10 +172,7 @@
 </head>
 <body>
 <header>
-  <div class="trow">
-    <h1>Live Music Diffusion Models</h1>
-    <div class="sub">Efficient Fine-Tuning and Post-Training of<br>Interactive Diffusion Music Generators</div>
-  </div>
+  <h1>Live Music Diffusion Models: Efficient Fine-Tuning and<br>Post-Training of Interactive Diffusion Music Generators</h1>
   <div class="authors">
     <b>Zachary Novack<sup>1*</sup></b><b>Stephen Brade<sup>2*</sup></b><span>Haven Kim<sup>1</sup></span><span>Hugo Flores García<sup>3</sup></span>
     <span>Nithya Shikarpur<sup>2</sup></span><span>Chinmay Talegaonkar<sup>1</sup></span>
@@ -183,8 +180,8 @@
   <div class="authors">
     <span>Suwan Kim<sup>2</sup></span><span>Valerie K. Chen<sup>2</sup></span>
     <span>Julian McAuley<sup>1</sup></span><span>Taylor Berg-Kirkpatrick<sup>1</sup></span><span>Cheng-Zhi Anna Huang<sup>2</sup></span>
+    <span class="affil"><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe &nbsp;·&nbsp; <i><sup>*</sup>equal</i></span>
   </div>
-  <div class="affil"><span><sup>1</sup>UC San Diego &nbsp;·&nbsp; <sup>2</sup>MIT &nbsp;·&nbsp; <sup>3</sup>Adobe</span><span><sup>*</sup>equal contribution</span></div>
 </header>
 <main>
   <!-- ============ left: how it works ============ -->
@@ -206,7 +203,7 @@
     </section>
     <section class="panel">
       <div class="ph"><div class="num">2</div><h2>ARC-Forcing: rollout post-training, no RL</h2></div>
-      <img style="height:13.3cm; width:auto; max-width:100%; margin:0 auto; object-fit:contain" src="figs/arcforcing.png" alt="ARC-Forcing: generator rollouts vs. real music through a relativistic discriminator, plus a contrastive prompt loss">
+      <img style="height:12.7cm; width:auto; max-width:100%; margin:0 auto; object-fit:contain" src="figs/arcforcing.png" alt="ARC-Forcing: generator rollouts vs. real music through a relativistic discriminator, plus a contrastive prompt loss">
     </section>
     <section class="panel grow">
       <div class="ph"><div class="num">3</div><h2>Any control&nbsp; <span class="tex" style="font-size:32pt">p_\theta(\mathbf{x}_{s:s+o} \mid \mathbf{x}_{1:s}, \mathbf{c})</span></h2></div>
@@ -286,7 +283,7 @@
     </section>
     <section class="panel grow">
       <div class="ph"><div class="num">7</div><h2>On stage: a generative delay</h2></div>
-      <div class="duo" style="height:10.5cm">
+      <div class="duo" style="height:9cm">
         <div class="photo" style="width:19.6cm; flex:none"><img src="figs/interface.png" alt="JUCE interface" style="object-position:left top">
           <div class="cap">ONNX + C++/JUCE on a gaming laptop</div></div>
         <div class="photo" style="flex:1; min-width:0"><img src="figs/whale_frame.jpg" alt="Valerie K. Chen performing cello with the humpback-whale LMDM">
