@@ -145,9 +145,11 @@
   .side { width: 43cm; }
   .centre { flex: 1; min-width: 0; background: var(--field); color: var(--onfield); border-radius: .9cm;
             margin: -1.5cm 0 -2cm; padding: 1.2cm 2cm 2cm; display: flex; flex-direction: column; border-radius: 0; }
-  .claim { font-size: 150pt; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
+  .claim { font-size: 157pt; text-align: center; white-space: nowrap; font-weight: 700; line-height: 1.0; letter-spacing: -0.025em; margin: auto 0; padding: .6cm 0; }
   .claim em { font-style: normal; color: var(--glow); }
   .abstract { background: #fff; border-radius: .7cm; padding: .8cm; border: 1.5pt solid var(--cardline); }
+  .abstract { color: var(--ink); } .abstract .ph { justify-content: center; text-align: center; margin-bottom: .5cm; }
+  .abstract h2 { font-size: 38pt; color: var(--blue); }
   .abstract img { width: auto; max-width: 100%; height: 23.3cm; margin: 0 auto; object-fit: contain; }
   .foot { display: flex; align-items: center; gap: 1cm; margin-top: 1.1cm; background: #fff; color: var(--ink);
           border-radius: .7cm; padding: .8cm 1cm; border: 1.5pt solid var(--cardline); }
@@ -168,6 +170,10 @@
   .num { width: 2.1cm; height: 2.1cm; font-size: 38pt; }
   .ph { margin-bottom: .6cm; }
   .panel { padding: .8cm 1cm .9cm; }
+  .katex { font-family: "Avenir Next", KaTeX_Main, serif; }
+  .katex .mathnormal { font-family: "Avenir Next", KaTeX_Math; font-style: italic; }
+  .katex .mathbf { font-family: "Avenir Next", KaTeX_Main; font-weight: 700; }
+  .katex .mathrm, .katex .textrm { font-family: "Avenir Next", KaTeX_Main; }
 </style>
 </head>
 <body>
@@ -231,16 +237,11 @@
 
   <!-- ============ centre: the claim ============ -->
   <div class="centre">
-    <div class="claim">LMDM turns diffusion models into <em>live-interactive instruments</em></div>
+    <div class="claim">LMDM turns<br>diffusion models<br>into <em>live-<br>interactive<br>instruments</em></div>
 
-    <div class="abstract"><img src="figs/lmdm_main2.png" alt="Standard chunked-AR diffusion vs. Live Music Diffusion Models"></div>
-    <div class="nextrow"><b>Next</b>
-      <ul class="next">
-        <li>Sub-second blocks: causal codecs</li>
-        <li>Stronger text reactivity</li>
-        <li>Genres beyond EDM</li>
-        <li>Fused attention kernels</li>
-      </ul></div>
+    <div class="abstract">
+      <div class="ph"><h2>How: cache clean context, denoise only the next block</h2></div>
+      <img src="figs/lmdm_main2.png" alt="Standard chunked-AR diffusion vs. Live Music Diffusion Models"></div>
     <div class="foot">
       <div class="qr"><img src="qr/qr-demo.svg" alt="QR: audio examples">Listen</div>
       <div class="qr"><img src="qr/qr-arxiv.svg" alt="QR: arXiv 2605.22717">Paper</div>
